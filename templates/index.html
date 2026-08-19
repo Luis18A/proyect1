@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Sahara - Iniciar sesión</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Manrope:wght@200..800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-secondary-fixed-variant": "#504840",
+                        "on-tertiary-container": "#3a2020",
+                        "primary-container": "#e08850",
+                        "on-secondary-fixed": "#2a2420",
+                        "inverse-on-surface": "#faf5ee",
+                        "surface-container": "#f2ece4",
+                        "tertiary": "#8c3c3c",
+                        "on-primary-container": "#fbe8d8",
+                        "on-tertiary-fixed-variant": "#6e3030",
+                        "surface-dim": "#dcd6cc",
+                        "surface-tint": "#c2652a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface-variant": "#605850",
+                        "error-container": "#fce4e0",
+                        "inverse-surface": "#3a302a",
+                        "surface-bright": "#faf5ee",
+                        "secondary-fixed": "#eae2da",
+                        "surface-variant": "#ece6dc",
+                        "on-secondary": "#ffffff",
+                        "on-surface": "#3a302a",
+                        "outline-variant": "#d8d0c8",
+                        "error": "#c0392b",
+                        "tertiary-fixed-dim": "#e8a0a0",
+                        "on-background": "#3a302a",
+                        "secondary": "#78706a",
+                        "surface-container-high": "#ece6dc",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#e6e0d6",
+                        "on-error-container": "#7a1a10",
+                        "primary-fixed": "#fbe8d8",
+                        "primary-fixed-dim": "#f0a878",
+                        "secondary-container": "#eae2da",
+                        "primary": "#c2652a",
+                        "on-error": "#ffffff",
+                        "background": "#faf5ee",
+                        "outline": "#9a9088",
+                        "on-primary": "#ffffff",
+                        "tertiary-container": "#d47070",
+                        "on-secondary-container": "#605850",
+                        "surface-container-low": "#f6f0e8",
+                        "on-tertiary-fixed": "#2e1515",
+                        "surface": "#faf5ee",
+                        "inverse-primary": "#f0a878",
+                        "secondary-fixed-dim": "#cec6be",
+                        "on-primary-fixed": "#401a08",
+                        "on-primary-fixed-variant": "#8a4518",
+                        "tertiary-fixed": "#fce0e0"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                        lg: "0.5rem",
+                        xl: "0.75rem",
+                        full: "9999px"
+                    },
+                    fontFamily: {
+                        headline: ["EB Garamond", "serif"],
+                        display: ["EB Garamond", "serif"],
+                        body: ["Manrope", "sans-serif"],
+                        label: ["Manrope", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: #faf5ee;
+            color: #3a302a;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        h1, h2, h3, h4, h5, h6, .font-headline {
+            font-family: 'EB Garamond', serif;
+        }
+        .btn-primary {
+            background-color: #c2652a;
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #a35020;
+            box-shadow: 0 4px 12px rgba(194, 101, 42, 0.2);
+        }
+        .input-field {
+            background-color: #ffffff;
+            border: 1px solid #d8d0c8;
+            transition: all 0.3s ease;
+        }
+        .input-field:focus {
+            border-color: #c2652a;
+            box-shadow: 0 0 0 2px rgba(194, 101, 42, 0.1);
+            outline: none;
+        }
+        .text-link {
+            color: #78706a;
+            transition: color 0.3s ease;
+        }
+        .text-link:hover {
+            color: #c2652a;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+<main class="flex-grow flex items-center justify-center p-4 md:p-8 lg:p-12">
+    <div class="w-full max-w-6xl flex flex-col md:flex-row gap-8 lg:gap-16 items-center">
+        <!-- Left Column: Hero Image -->
+        <div class="hidden md:block w-full md:w-1/2 h-[600px] lg:h-[700px] rounded-2xl overflow-hidden relative shadow-sm border border-outline-variant/30">
+            <img alt="Sahara hero image" class="absolute inset-0 w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8jnN2ryptP7PWo5gnvEtL7MTGNmiRdAxuQv8KrglHi8aD8wIs740ZeQt8XMFr3Qnn7YzpbZAdhPVNScYt_pxo0pdhba3INMSzD-e8xzF6v4fdwcws5D07TKukXAfknTCSyq-zhBU61NhQ_Imz87FHSsTNGA-jENXixA5Y5OkBHkLuF27sJ_kNgqt4L0Y8MvOBzv92zqlBXYK4ma4ErOWJNtB7M_znFn9koIj_Ghn5GNj9hCp3iVJwbw"/>
+        </div>
+        <!-- Right Column: Login Form -->
+        <div class="w-full md:w-1/2 max-w-md mx-auto flex flex-col justify-center">
+            <!-- Brand Logo -->
+            <div class="mb-12">
+                <span class="font-headline text-3xl font-bold text-on-surface tracking-tight">Sahara</span>
+            </div>
+            <div class="space-y-2 mb-8">
+                <h1 class="font-headline text-4xl lg:text-5xl font-medium text-on-surface leading-tight">
+                    Bienvenido de nuevo
+                </h1>
+                <p class="font-body text-secondary text-lg">
+                    Accede a tus análisis de datos
+                </p>
+            </div>
+
+            <!-- Error Banner -->
+            <div id="error-banner" class="hidden mb-6 p-4 rounded-lg bg-error-container text-on-error-container text-sm font-medium border border-error/30">
+                Credenciales incorrectas. Verifique usuario y contraseña.
+            </div>
+
+            <form action="/login" class="space-y-6" id="login-form" method="POST">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block font-body text-sm font-medium text-on-surface-variant mb-1" for="username">Usuario o Correo</label>
+                        <input autocomplete="username" class="input-field block w-full rounded-lg px-4 py-3 text-on-surface placeholder-secondary focus:ring-primary sm:text-base" id="username" name="username" placeholder="admin / user1" required="" type="text"/>
+                    </div>
+                    <div>
+                        <label class="block font-body text-sm font-medium text-on-surface-variant mb-1" for="password">Contraseña</label>
+                        <input autocomplete="current-password" class="input-field block w-full rounded-lg px-4 py-3 text-on-surface placeholder-secondary focus:ring-primary sm:text-base" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <input class="h-4 w-4 rounded border-outline-variant text-primary focus:ring-primary bg-white" id="remember-me" name="remember-me" type="checkbox"/>
+                        <label class="ml-2 block text-sm text-secondary" for="remember-me">
+                            Recordarme
+                        </label>
+                    </div>
+                    <div class="text-sm">
+                        <a class="font-medium text-link" href="#">
+                            ¿Olvidaste tu contraseña?
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <button class="btn-primary w-full flex justify-center py-3 px-4 rounded-lg font-body text-base font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-container" type="submit">
+                        Iniciar Sesión
+                    </button>
+                </div>
+                <div class="mt-4 p-3 bg-surface-container-low rounded-lg border border-outline-variant/30 text-xs text-secondary text-center">
+                    🔑 <strong>Usuarios de prueba:</strong> admin / admin &nbsp;|&nbsp; user1 / user1
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+<script src="{{ url_for('static', filename='js/index.js') }}"></script>
+</body>
+</html>

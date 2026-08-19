@@ -1,0 +1,28 @@
+/* Addaptia Data - Brand Design System Tokens */
+:root {
+  --color-page: #FEFDFC;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F4F4F5;
+  --color-text: #090909;
+  --color-text-secondary: #53535A;
+  --color-border: #E9E9EC;
+  --color-brand-primary: #FF654E;
+  --color-brand-primary-hover: #F44D55;
+  --color-brand-primary-soft: #FFF0ED;
+  --color-brand-blue: #243E9D;
+  --color-brand-purple: #653878;
+  --color-brand-pink: #FF8B8E;
+  --color-success: #1D9C72;
+  --color-warning: #E99527;
+  --color-error: #D94252;
+}
+
+body {
+  background-color: var(--color-page);
+  color: var(--color-text);
+  font-family: 'Poppins', 'Manrope', sans-serif;
+}
+
+.tabular-nums, .kpi-value {
+  font-variant-numeric: tabular-nums lining-nums;
+}

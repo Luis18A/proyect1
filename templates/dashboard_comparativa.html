@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Addaptia - Comparativa de Imagen Pública</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    
+    <!-- Chart.js & SheetJS XLSX Parser CDNs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+    
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#7a1a10",
+                        "inverse-primary": "#f0a878",
+                        "tertiary-container": "#d47070",
+                        "inverse-surface": "#3a302a",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#3a2020",
+                        "on-secondary-fixed-variant": "#504840",
+                        "secondary-fixed-dim": "#cec6be",
+                        "surface-container": "#f2ece4",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#6e3030",
+                        "on-primary-fixed-variant": "#8a4518",
+                        "on-secondary-container": "#605850",
+                        "surface-container-highest": "#e6e0d6",
+                        "on-surface-variant": "#605850",
+                        "on-tertiary-fixed": "#2e1515",
+                        "on-secondary": "#ffffff",
+                        "surface": "#faf5ee",
+                        "background": "#faf5ee",
+                        "secondary-fixed": "#eae2da",
+                        "surface-container-low": "#f6f0e8",
+                        "error": "#c0392b",
+                        "secondary": "#78706a",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#ece6dc",
+                        "primary-fixed": "#fbe8d8",
+                        "on-background": "#3a302a",
+                        "error-container": "#fce4e0",
+                        "on-secondary-fixed": "#2a2420",
+                        "primary": "#c2652a",
+                        "on-surface": "#3a302a",
+                        "tertiary": "#8c3c3c",
+                        "outline": "#9a9088",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#e08850",
+                        "primary-fixed-dim": "#f0a878",
+                        "surface-dim": "#dcd6cc",
+                        "on-primary-fixed": "#401a08",
+                        "surface-container-high": "#ece6dc",
+                        "secondary-container": "#eae2da",
+                        "tertiary-fixed-dim": "#e8a0a0",
+                        "on-primary-container": "#fbe8d8",
+                        "tertiary-fixed": "#fce0e0",
+                        "outline-variant": "#d8d0c8",
+                        "surface-bright": "#faf5ee",
+                        "surface-tint": "#c2652a",
+                        "inverse-on-surface": "#faf5ee"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["EB Garamond", "serif"],
+                        "display": ["EB Garamond", "serif"],
+                        "body": ["Manrope", "sans-serif"],
+                        "label": ["Manrope", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #faf5ee;
+            color: #3a302a;
+            font-family: 'Manrope', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        h1, h2, h3, h4, h5, h6, .font-headline {
+            font-family: 'EB Garamond', serif;
+        }
+
+        .chart-placeholder {
+            background-color: #ffffff;
+            border: 1px dashed #d8d0c8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0.5rem;
+            color: #605850;
+            font-size: 0.875rem;
+            min-height: 250px;
+        }
+
+        .petal-leaf {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+            cursor: pointer;
+            transform-origin: center;
+        }
+        .petal-leaf:hover {
+            opacity: 0.9;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-12">
+
+<!-- TopNavBar -->
+<nav class="bg-background border-b border-outline-variant/60 sticky top-0 z-50">
+    <div class="flex justify-between items-center w-full px-8 py-4 max-w-7xl mx-auto">
+        <div class="flex items-center gap-8">
+            <span class="font-headline text-2xl font-bold text-on-surface flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">landscape</span>
+                Sahara
+            </span>
+            <div class="hidden md:flex gap-6 items-center">
+                <a class="text-primary border-b-2 border-primary pb-1 font-body text-body-md font-medium" href="#">Comparativa</a>
+                <a class="text-secondary hover:text-primary transition-colors duration-300 font-body text-body-md" href="#">Reportes</a>
+                <a class="text-secondary hover:text-primary transition-colors duration-300 font-body text-body-md" href="#">Metodología</a>
+            </div>
+        </div>
+        <div class="flex items-center gap-4">
+            <span class="text-xs font-medium bg-surface-container px-3 py-1.5 rounded-full border border-outline-variant/50">
+                👤 Usuario: <strong class="text-primary">{{ username or 'Admin' }}</strong>
+            </span>
+            <a href="/logout" class="text-primary font-body text-label-md hover:text-primary-container transition-colors font-medium">Cerrar Sesión</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Header Section -->
+<header class="max-w-7xl mx-auto px-8 pt-12 pb-8">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-8">
+        <div>
+            <div class="flex items-center gap-3 mb-2">
+                <span class="material-symbols-outlined text-primary text-3xl">analytics</span>
+                <h1 class="font-headline text-4xl text-on-surface font-bold leading-tight">Addaptia Data</h1>
+            </div>
+            <h2 class="font-headline text-2xl text-on-surface-variant mb-4">Comparativa de Imagen Pública</h2>
+            <div class="flex flex-wrap items-center gap-4 text-sm font-label text-on-surface-variant bg-surface-container-low p-3 rounded-lg border border-outline-variant/30">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-lg">calendar_today</span>
+                    <span id="header-period">Cargando fechas...</span>
+                </div>
+                <div class="w-px h-4 bg-outline-variant hidden md:block"></div>
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-lg">storefront</span>
+                    <span class="font-medium">Marcas analizadas:</span>
+                    <span class="flex gap-2" id="header-brands-badges">
+                        <span class="px-2 py-0.5 bg-surface-container rounded border border-outline-variant/50">Addaptia Client</span>
+                        <span class="px-2 py-0.5 bg-surface-container rounded border border-outline-variant/50">Competidor Alpha</span>
+                        <span class="px-2 py-0.5 bg-surface-container rounded border border-outline-variant/50">Competidor Beta</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="flex gap-3">
+            <label class="flex items-center gap-2 px-4 py-2 bg-surface text-primary border border-outline-variant rounded-lg font-label text-sm hover:bg-surface-container transition-colors cursor-pointer">
+                <span class="material-symbols-outlined text-sm">upload_file</span>
+                Cargar Excel (.xlsx)
+                <input type="file" id="excel-file-input" accept=".xlsx, .csv" class="hidden"/>
+            </label>
+            <button id="btn-sync" class="flex items-center gap-2 px-4 py-2 bg-surface text-primary border border-outline-variant rounded-lg font-label text-sm hover:bg-surface-container transition-colors">
+                <span class="material-symbols-outlined text-sm">refresh</span>
+                Actualizar Datos
+            </button>
+            <button id="btn-export-pdf" class="flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-lg font-label text-sm hover:bg-primary-container transition-colors shadow-[0_2px_16px_rgba(58,48,42,0.04)]">
+                <span class="material-symbols-outlined text-sm">download</span>
+                Exportar Reporte
+            </button>
+        </div>
+    </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-8 space-y-12">
+    <!-- Executive Summary (Block 2) -->
+    <section>
+        <h3 class="font-headline text-xl text-on-surface mb-6 border-b border-outline-variant/30 pb-2">Resumen Ejecutivo (Conclusiones Editables)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+            <!-- Insight Card 1 -->
+            <div class="bg-surface-container-low p-5 rounded-xl border border-outline-variant/40 hover:border-outline-variant/80 transition-colors group cursor-text relative">
+                <span class="material-symbols-outlined absolute top-4 right-4 text-outline opacity-0 group-hover:opacity-100 transition-opacity text-sm">edit</span>
+                <div class="text-xs font-bold text-primary mb-2 uppercase tracking-wider">Volumen & Líder</div>
+                <textarea id="summary-text-1" class="w-full bg-transparent text-sm text-on-surface-variant leading-relaxed resize-none outline-none focus:bg-white focus:p-1 focus:rounded border-none">1. Volumen Total & Líder: Se registraron 240 menciones en total. Addaptia Client lidera la conversación con 60 menciones.</textarea>
+            </div>
+            <!-- Insight Card 2 -->
+            <div class="bg-surface-container-low p-5 rounded-xl border border-outline-variant/40 hover:border-outline-variant/80 transition-colors group cursor-text relative">
+                <span class="material-symbols-outlined absolute top-4 right-4 text-outline opacity-0 group-hover:opacity-100 transition-opacity text-sm">edit</span>
+                <div class="text-xs font-bold text-tertiary mb-2 uppercase tracking-wider">Sentimiento</div>
+                <textarea id="summary-text-2" class="w-full bg-transparent text-sm text-on-surface-variant leading-relaxed resize-none outline-none focus:bg-white focus:p-1 focus:rounded border-none">2. Sentimiento Predominante: El sentimiento positivo alcanza el 52.5%, superando el promedio de la industria frente a los competidores.</textarea>
+            </div>
+            <!-- Insight Card 3 -->
+            <div class="bg-surface-container-low p-5 rounded-xl border border-outline-variant/40 hover:border-outline-variant/80 transition-colors group cursor-text relative">
+                <span class="material-symbols-outlined absolute top-4 right-4 text-outline opacity-0 group-hover:opacity-100 transition-opacity text-sm">edit</span>
+                <div class="text-xs font-bold text-secondary mb-2 uppercase tracking-wider">Canal Principal</div>
+                <textarea id="summary-text-3" class="w-full bg-transparent text-sm text-on-surface-variant leading-relaxed resize-none outline-none focus:bg-white focus:p-1 focus:rounded border-none">3. Canal de Mayor Impacto: TWITTER concentra el mayor volumen de publicaciones e interacciones dentro de la muestra analizada.</textarea>
+            </div>
+            <!-- Insight Card 4 -->
+            <div class="bg-surface-container-low p-5 rounded-xl border border-outline-variant/40 hover:border-outline-variant/80 transition-colors group cursor-text relative">
+                <span class="material-symbols-outlined absolute top-4 right-4 text-outline opacity-0 group-hover:opacity-100 transition-opacity text-sm">edit</span>
+                <div class="text-xs font-bold text-primary-fixed-dim mb-2 uppercase tracking-wider">Emoción Plutchik</div>
+                <textarea id="summary-text-4" class="w-full bg-transparent text-sm text-on-surface-variant leading-relaxed resize-none outline-none focus:bg-white focus:p-1 focus:rounded border-none">4. Perfil Emocional Plutchik: Destaca un índice de Confianza (64%) y Alegría (58%), impulsando una percepción de marca favorable.</textarea>
+            </div>
+            <!-- Insight Card 5 -->
+            <div class="bg-surface-container-low p-5 rounded-xl border border-outline-variant/40 hover:border-outline-variant/80 transition-colors group cursor-text relative">
+                <span class="material-symbols-outlined absolute top-4 right-4 text-outline opacity-0 group-hover:opacity-100 transition-opacity text-sm">edit</span>
+                <div class="text-xs font-bold text-on-secondary-fixed-variant mb-2 uppercase tracking-wider">Engagement Total</div>
+                <textarea id="summary-text-5" class="w-full bg-transparent text-sm text-on-surface-variant leading-relaxed resize-none outline-none focus:bg-white focus:p-1 focus:rounded border-none">5. Generación de Engagement: Se acumularon 73,420 interacciones totales (reacciones, comentarios y compartidos).</textarea>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scorecard KPIs (Block 3) -->
+    <section class="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <!-- KPI 1 -->
+        <div class="bg-surface-container-lowest p-6 rounded-xl border border-primary/40 bg-gradient-to-br from-white to-primary-fixed/20 shadow-[0_2px_16px_rgba(58,48,42,0.04)] flex flex-col">
+            <div class="flex justify-between items-start mb-4">
+                <h4 class="text-sm font-label text-on-surface-variant">Menciones Totales</h4>
+                <span class="material-symbols-outlined text-primary">forum</span>
+            </div>
+            <div class="text-3xl font-headline font-bold text-on-surface mb-2" id="kpi-mentions">240</div>
+            <div class="flex items-center gap-1 text-xs text-primary font-medium mt-auto">
+                <span class="material-symbols-outlined text-[16px]">trending_up</span>
+                <span>+14.2% vs mes anterior</span>
+            </div>
+        </div>
+        <!-- KPI 2 -->
+        <div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/30 shadow-[0_2px_16px_rgba(58,48,42,0.04)] flex flex-col">
+            <div class="flex justify-between items-start mb-4">
+                <h4 class="text-sm font-label text-on-surface-variant">Alcance Estimado</h4>
+                <span class="material-symbols-outlined text-outline">public</span>
+            </div>
+            <div class="text-3xl font-headline font-bold text-on-surface mb-2" id="kpi-reach">1.8M</div>
+            <div class="flex items-center gap-1 text-xs text-primary font-medium mt-auto">
+                <span class="material-symbols-outlined text-[16px]">trending_up</span>
+                <span>+8.5% vs mes anterior</span>
+            </div>
+        </div>
+        <!-- KPI 3 -->
+        <div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/30 shadow-[0_2px_16px_rgba(58,48,42,0.04)] flex flex-col">
+            <div class="flex justify-between items-start mb-4">
+                <h4 class="text-sm font-label text-on-surface-variant">Interacciones</h4>
+                <span class="material-symbols-outlined text-outline">touch_app</span>
+            </div>
+            <div class="text-3xl font-headline font-bold text-on-surface mb-2" id="kpi-interactions">73,420</div>
+            <div class="flex items-center gap-1 text-xs text-primary font-medium mt-auto">
+                <span class="material-symbols-outlined text-[16px]">trending_up</span>
+                <span>+12.0% engagement</span>
+            </div>
+        </div>
+        <!-- KPI 4 -->
+        <div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/30 shadow-[0_2px_16px_rgba(58,48,42,0.04)] flex flex-col">
+            <div class="flex justify-between items-start mb-4">
+                <h4 class="text-sm font-label text-on-surface-variant">Sentimiento Positivo</h4>
+                <span class="material-symbols-outlined text-outline">sentiment_satisfied</span>
+            </div>
+            <div class="text-3xl font-headline font-bold text-on-surface mb-2" id="kpi-sentiment">52.5%</div>
+            <div class="flex items-center gap-1 text-xs text-primary font-medium mt-auto">
+                <span class="material-symbols-outlined text-[16px]">trending_flat</span>
+                <span>Estable</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Charts Grid Layout -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Block 4: Share of Voice -->
+        <div class="lg:col-span-1 bg-surface-container-lowest p-8 rounded-xl border border-outline-variant/30 shadow-[0_2px_16px_rgba(58,48,42,0.04)]">
+            <h3 class="font-headline text-xl text-on-surface mb-6">Share of Voice</h3>
+            <div class="chart-placeholder aspect-square relative">
+                <canvas id="chart-sov"></canvas>
+            </div>
+        </div>
+
+        <!-- Block 5: Volume Timeline -->
+        <div class="lg:col-span-2 bg-surface-container-lowest p-8 rounded-xl border border-outline-variant/30 shadow-[0_2px_16px_rgba(58,48,42,0.04)]">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="font-headline text-xl text-on-surface">Evolución del Volumen en el Tiempo</h3>
+                <div class="flex gap-2">
+                    <button class="px-3 py-1 text-xs font-medium rounded-full bg-primary text-white">Diario</button>
+                </div>
+            </div>
+            <div class="chart-placeholder w-full h-[300px] relative">
+                <canvas id="chart-timeline"></canvas>
+            </div>
+        </div>
+
+        <!-- Block 6: Comparative Sentiment -->
+        <div class="lg:col-span-3 bg-surface-container-lowest p-8 rounded-xl border border-outline-variant/30 shadow-[0_2px_16px_rgba(58,48,42,0.04)]">
+            <h3 class="font-headline text-xl text-on-surface mb-6">Sentimiento Comparativo (Positivo / Neutral / Negativo)</h3>
+            <div class="chart-placeholder w-full h-[220px] relative">
+                <canvas id="chart-sentiment"></canvas>
+            </div>
+        </div>
+
+        <!-- Block 7: Plutchik Radar -->
+        <div class="lg:col-span-1 bg-surface-container-lowest p-8 rounded-xl border border-outline-variant/30 shadow-[0_2px_16px_rgba(58,48,42,0.04)]">
+            <h3 class="font-headline text-xl text-on-surface mb-6">Mapa de Emociones (Plutchik Radar)</h3>
+            <div class="chart-placeholder aspect-square relative">
+                <canvas id="chart-radar"></canvas>
+            </div>
+        </div>
+
+        <!-- Block 8: Petal Chart -->
+        <div class="lg:col-span-1 bg-surface-container-lowest p-8 rounded-xl border border-outline-variant/30 shadow-[0_2px_16px_rgba(58,48,42,0.04)]">
+            <h3 class="font-headline text-xl text-on-surface mb-6">Distribución por Tema (Petal Chart)</h3>
+            <div id="petal-chart-container" class="chart-placeholder aspect-square flex flex-col items-center justify-center p-4">
+                <!-- Generated dynamically via JS -->
+            </div>
+        </div>
+
+        <!-- Block 9: Reach Breakdown -->
+        <div class="lg:col-span-1 bg-surface-container-lowest p-8 rounded-xl border border-outline-variant/30 shadow-[0_2px_16px_rgba(58,48,42,0.04)]">
+            <h3 class="font-headline text-xl text-on-surface mb-6">Alcance e Impresiones por Canal</h3>
+            <div class="chart-placeholder aspect-square relative">
+                <canvas id="chart-reach"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- Block 10: Top Impact Content Gallery -->
+    <section>
+        <h3 class="font-headline text-xl text-on-surface mb-6 border-b border-outline-variant/30 pb-2">Publicaciones de Mayor Impacto (Top Content)</h3>
+        <div id="social-cards-container" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Generated dynamically via JS -->
+        </div>
+    </section>
+
+    <!-- SQLite Audit Logs Section -->
+    <section class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/30">
+        <h3 class="font-headline text-lg text-on-surface mb-4">📜 Registros de Inicios de Sesión (SQLAlchemy Audit Logs)</h3>
+        <div id="sqlite-logs-container" class="text-xs space-y-2 font-mono text-secondary max-h-40 overflow-y-auto">
+            Cargando registros desde SQLite...
+        </div>
+    </section>
+</main>
+
+<!-- Footer Audit Panel -->
+<footer class="mt-16 bg-surface-container-highest border-t border-outline-variant/30">
+    <div class="flex flex-col md:flex-row justify-between items-center w-full px-8 py-12 max-w-7xl mx-auto gap-6">
+        <div class="font-headline text-xl text-on-surface font-bold">Addaptia Data</div>
+        <div id="data-audit-content" class="text-xs text-on-surface-variant">
+            Hoja 'Normalized' autodetectada y sanitizada. Base de datos SQLite activa.
+        </div>
+        <div class="font-body text-label-md text-on-surface-variant text-sm">© 2026 Addaptia Data. Todos los derechos reservados.</div>
+    </div>
+</footer>
+
+<!-- Dashboard JS Logic Engine -->
+<script src="{{ url_for('static', filename='js/addaptia_dashboard.js') }}"></script>
+</body>
+</html>
